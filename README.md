@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # AI Resume and Job Matcher
 
 Compares a resume with a job description and shows a match score, missing skills and suggestions.
@@ -44,3 +45,6 @@ This runs on your own computer only. Before putting it online, set JWT_SECRET an
 - Why does a search for "java" not match "javascript"?
 - What happens if the AI service is down?
 - Is the score a real ATS score? (No. It is an estimate.)
+=======
+# ai-resume-matcher
+>>>>>>> 08bb864f3097645f94e5331244f34e7349b4eae3
