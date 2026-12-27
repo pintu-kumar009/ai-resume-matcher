@@ -1,50 +1,249 @@
-<<<<<<< HEAD
-# AI Resume and Job Matcher
+# AI Resume & Job Matcher
 
-Compares a resume with a job description and shows a match score, missing skills and suggestions.
+An intelligent web application that analyzes resumes against job descriptions and helps candidates understand how well their skills and experience match a particular job role.
 
-**Stack:** React (Vite), Node.js, Express, MongoDB (optional), Gemini API (optional).
+The application generates a match score, identifies missing skills, and provides suggestions to improve resume relevance.
 
-## Run it
-Needs Node.js 20 or newer.
+## Features
 
-    cd server
-    npm install
-    cp .env.example .env    # set JWT_SECRET; add MONGODB_URI and a Gemini key if you have them
-    npm test
-    npm start
+- User registration and login
+- Secure authentication using JWT
+- Resume and job description analysis
+- Resume-job compatibility score
+- Identification of missing skills
+- Personalized improvement suggestions
+- AI-powered analysis using Google Gemini API
+- Keyword-based matching as a fallback
 
-In a second terminal:
+## Tech Stack
 
-    cd client
-    npm install
-    npm run dev
+**Frontend**
+- React.js
+- Vite
+- HTML5
+- CSS3
+- JavaScript
 
-Open http://localhost:5173
+**Backend**
+- Node.js
+- Express.js
+- REST APIs
+- JWT Authentication
+- Bcrypt
 
-Never commit `.env`. With a key, resume text is sent to Google, so remove your phone and address first.
-This runs on your own computer only. Before putting it online, set JWT_SECRET and MONGODB_URI, use HTTPS, rate-limit /api/analyze and update the allowed origin.
+**Database & AI**
+- MongoDB
+- Google Gemini API
 
-## How it works
-1. Users sign up or log in. Passwords are hashed with bcrypt and the server returns a JWT.
-   The browser keeps it in localStorage (simple, but readable by injected scripts).
-2. The React form sends both texts to `POST /api/analyze` with the JWT.
-3. The server validates length, then asks Gemini for JSON.
-4. The reply is checked and the score is limited to 0-100.
-5. With no key, or if the AI call fails, keyword matching is used instead.
+## Project Structure
 
-## Make it your own before adding it to your CV
-- Add password reset by email.
-- Add PDF resume upload.
-- Deploy it and add the live link here.
+```text
+ai-resume-matcher/
+├── client/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── server/
+│   ├── routes/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── package.json
+│   └── server.js
+│
+├── README.md
+└── .gitignore
+```
 
-## Interview questions to practise
-- Why hash passwords instead of encrypting them?
-- How does the server know which user sent a request?
-- Why check the AI reply instead of trusting it?
-- Why does a search for "java" not match "javascript"?
-- What happens if the AI service is down?
-- Is the score a real ATS score? (No. It is an estimate.)
-=======
-# ai-resume-matcher
->>>>>>> 08bb864f3097645f94e5331244f34e7349b4eae3
+## Installation & Setup
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/pintu-kumar009/ai-resume-matcher.git
+cd ai-resume-matcher
+```
+
+**2. Setup the backend**
+
+```bash
+cd server
+npm install
+```
+
+Create a `.env` file inside the server directory:
+
+```env
+PORT=5000
+JWT_SECRET=your_secret_key
+MONGODB_URI=your_mongodb_connection_string
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Start the backend:
+
+```bash
+npm start
+```
+
+**3. Setup the frontend**
+
+Open another terminal:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open the application at:
+
+`http://localhost:5173`
+
+## How It Works
+
+1. Users create an account or log in.
+2. Users enter their resume details and the target job description.
+3. The backend processes the submitted information.
+4. Google Gemini analyzes the resume against the job requirements.
+5. The application displays a match score, missing skills, and improvement suggestions.
+
+## Future Improvements
+
+- PDF and DOCX resume upload
+- Resume parsing and automatic skill extraction
+- Resume improvement recommendations
+- Job application tracking
+- Deployment with a live application link
+
+## Developer
+
+**Pintu Kumar**
+
+Full Stack Developer
+
+[GitHub](https://github.com/pintu-kumar009)# AI Resume & Job Matcher
+
+An intelligent web application that analyzes resumes against job descriptions and helps candidates understand how well their skills and experience match a particular job role.
+
+The application generates a match score, identifies missing skills, and provides suggestions to improve resume relevance.
+
+## Features
+
+- User registration and login
+- Secure authentication using JWT
+- Resume and job description analysis
+- Resume-job compatibility score
+- Identification of missing skills
+- Personalized improvement suggestions
+- AI-powered analysis using Google Gemini API
+- Keyword-based matching as a fallback
+
+## Tech Stack
+
+**Frontend**
+- React.js
+- Vite
+- HTML5
+- CSS3
+- JavaScript
+
+**Backend**
+- Node.js
+- Express.js
+- REST APIs
+- JWT Authentication
+- Bcrypt
+
+**Database & AI**
+- MongoDB
+- Google Gemini API
+
+## Project Structure
+
+```text
+ai-resume-matcher/
+├── client/
+│   ├── src/
+│   ├── public/
+│   └── package.json
+│
+├── server/
+│   ├── routes/
+│   ├── controllers/
+│   ├── middleware/
+│   ├── package.json
+│   └── server.js
+│
+├── README.md
+└── .gitignore
+```
+
+## Installation & Setup
+
+**1. Clone the repository**
+
+```bash
+git clone https://github.com/pintu-kumar009/ai-resume-matcher.git
+cd ai-resume-matcher
+```
+
+**2. Setup the backend**
+
+```bash
+cd server
+npm install
+```
+
+Create a `.env` file inside the server directory:
+
+```env
+PORT=5000
+JWT_SECRET=your_secret_key
+MONGODB_URI=your_mongodb_connection_string
+GEMINI_API_KEY=your_gemini_api_key
+```
+
+Start the backend:
+
+```bash
+npm start
+```
+
+**3. Setup the frontend**
+
+Open another terminal:
+
+```bash
+cd client
+npm install
+npm run dev
+```
+
+Open the application at:
+
+`http://localhost:5173`
+
+## How It Works
+
+1. Users create an account or log in.
+2. Users enter their resume details and the target job description.
+3. The backend processes the submitted information.
+4. Google Gemini analyzes the resume against the job requirements.
+5. The application displays a match score, missing skills, and improvement suggestions.
+
+## Future Improvements
+
+- PDF and DOCX resume upload
+- Resume parsing and automatic skill extraction
+- Resume improvement recommendations
+- Job application tracking
+- Deployment with a live application link
+
+## Developer
+
+**Pintu Kumar**
+
+Full Stack Developer
+
+[GitHub](https://github.com/pintu-kumar009)
